@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenCode Models Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="header-inner">
+        <div class="header-brand">
+          <img src="icon.png" alt="OpenCode" class="brand-img" />
+          <div class="brand-text"><strong>OpenCode</strong> Models Dashboard</div>
+        </div>
+        <div class="topbar-actions">
+          <span id="updated" class="updated">Loading…</span>
+          <button id="probe" class="btn btn-probe" type="button" title="Send a minimal generation request to every free model (uses tokens)">▶ Probe free models</button>
+          <button id="refresh" class="btn" type="button" title="Refresh dashboard data">↻ Refresh</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="probe-progress" class="progress" hidden>
+      <div class="progress-label" id="probe-progress-label">Probe in progress…</div>
+      <div class="progress-track"><div id="probe-progress-fill" class="progress-fill"></div></div>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+    <div id="error" class="error" hidden></div>
+
+    <main>
+      <section class="kpis" aria-label="Summary">
+        <article class="card kpi">
+          <div class="kpi-label">Available models</div>
+          <div class="kpi-value" id="kpi-models">—</div>
+          <div class="kpi-foot" id="kpi-models-foot">—</div>
+        </article>
+        <article class="card kpi accent-green">
+          <div class="kpi-label">Free models</div>
+          <div class="kpi-value" id="kpi-free">—</div>
+          <div class="kpi-foot" id="kpi-free-foot">—</div>
+        </article>
+        <article class="card kpi accent-violet">
+          <div class="kpi-label">Tokens used</div>
+          <div class="kpi-value" id="kpi-tokens">—</div>
+          <div class="kpi-foot" id="kpi-tokens-foot">—</div>
+        </article>
+        <article class="card kpi accent-blue">
+          <div class="kpi-label">Context remaining</div>
+          <div class="kpi-value" id="kpi-context">—</div>
+          <div class="kpi-foot" id="kpi-context-foot">—</div>
+        </article>
+      </section>
+
+      <section class="grid-2">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Daily usage</h2>
+              <p class="muted" id="chart-subtitle">Local event history (unverified) · input, output, reasoning, cache</p>
+            </div>
+            <div class="legend"><span class="dot dot-violet"></span> token</div>
+          </div>
+          <div id="chart" class="chart"></div>
+        </article>
+
+        <article class="card usage-card">
+          <div class="card-head">
+            <div>
+              <h2>Most-used models</h2>
+              <p class="muted">Tokens used per model</p>
+            </div>
+          </div>
+          <div id="top-models" class="top-models"></div>
+        </article>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-head table-head">
+          <div>
+            <h2>Model list</h2>
+            <p class="muted" id="table-subtitle">—</p>
+          </div>
+          <div class="filters">
+            <input id="search" type="search" placeholder="Search models…" aria-label="Search models" />
+            <select id="provider" aria-label="Filter by provider"><option value="">All providers</option></select>
+            <label class="toggle"><input id="free-only" type="checkbox" /> <span>Free only</span></label>
+            <select id="sort" aria-label="Sort models">
+              <option value="free" selected>Free first</option>
+              <option value="tokens">Most used</option>
+              <option value="name">Name A–Z</option>
+              <option value="context">Largest context</option>
+              <option value="price">Lowest price</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Provider</th>
+                <th>Costo</th>
+                <th class="num" title="Maximum tokens a session can use with this model (context window)">Context limit</th>
+                <th class="num">Max output</th>
+                <th title="Tokens recorded in local history. Live probe results are shown in the next column.">Tokens used</th>
+                <th>Live probe</th>
+                <th class="num">Messages</th>
+              </tr>
+            </thead>
+            <tbody id="models-body"></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="table-foot">—</div>
+      </section>
+
+      <footer class="footer">
+        <span id="sources">—</span>
+      </footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

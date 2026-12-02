@@ -1,0 +1,24 @@
+{
+  "name": "opencode-models-dashboard",
+  "version": "1.0.0",
+  "description": "Local dashboard for OpenCode models, showing free models, consumed tokens, context windows, and real model probes.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "snapshot": "node server.js --snapshot"
+  },
+  "keywords": [
+    "opencode",
+    "llm",
+    "dashboard",
+    "token",
+    "context",
+    "free-models",
+    "local-dashboard"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
